@@ -1,0 +1,36 @@
+const KEY={books:'bn_books',cart:'bn_cart',wish:'bn_wish',orders:'bn_orders'};
+const SEED=[
+['The Alchemist','Paulo Coelho','Fiction',299,4.6,25,'A shepherd boy follows his dream across the desert in search of treasure.'],
+['To Kill a Mockingbird','Harper Lee','Fiction',349,4.8,18,'A young girl watches her father defend an innocent man in the American South.'],
+['The Kite Runner','Khaled Hosseini','Fiction',399,4.7,12,'A story of friendship, guilt and redemption set in Afghanistan.'],
+['The God of Small Things','Arundhati Roy','Fiction',379,4.3,9,'Twins in Kerala live with the consequences of a tragic family secret.'],
+['Life of Pi','Yann Martel','Fiction',329,4.4,14,'A boy survives at sea on a lifeboat shared with a Bengal tiger.'],
+['Pride and Prejudice','Jane Austen','Romance',249,4.7,30,'Elizabeth Bennet and Mr Darcy overcome pride and first impressions.'],
+['The Fault in Our Stars','John Green','Romance',299,4.5,16,'Two teenagers meet in a cancer support group and fall in love.'],
+['Me Before You','Jojo Moyes','Romance',359,4.4,11,'A caregiver and her patient change each other\'s lives forever.'],
+['Normal People','Sally Rooney','Romance',399,4.1,7,'Two classmates drift in and out of each other\'s lives over the years.'],
+['The Girl with the Dragon Tattoo','Stieg Larsson','Mystery',429,4.4,10,'A journalist and a hacker investigate a decades-old disappearance.'],
+['And Then There Were None','Agatha Christie','Mystery',279,4.7,20,'Ten strangers on an island are killed one by one.'],
+['Gone Girl','Gillian Flynn','Mystery',389,4.3,0,'A wife vanishes and suspicion falls on her husband.'],
+['The Da Vinci Code','Dan Brown','Mystery',349,4.2,22,'A symbologist chases clues hidden in famous works of art.'],
+['Dune','Frank Herbert','Science Fiction',499,4.7,13,'A young heir fights for control of the desert planet Arrakis.'],
+['The Martian','Andy Weir','Science Fiction',429,4.6,17,'An astronaut stranded on Mars must science his way to survival.'],
+['Ender\'s Game','Orson Scott Card','Science Fiction',369,4.5,15,'A gifted child is trained at battle school to save humanity.'],
+['Neuromancer','William Gibson','Science Fiction',399,4.0,8,'A washed-up hacker takes one last job in a cyberspace underworld.'],
+['Atomic Habits','James Clear','Self-Help',449,4.8,40,'Tiny changes that build into remarkable results over time.'],
+['The Power of Now','Eckhart Tolle','Self-Help',349,4.5,19,'A guide to living in the present moment and finding inner peace.'],
+['Rich Dad Poor Dad','Robert Kiyosaki','Self-Help',299,4.4,35,'Lessons on money, investing and financial independence.'],
+['Ikigai','Hector Garcia & Francesc Miralles','Self-Help',279,4.3,28,'The Japanese secret to a long and happy life.'],
+['Clean Code','Robert C. Martin','Technology',599,4.7,12,'A handbook of agile software craftsmanship and readable code.'],
+['The Pragmatic Programmer','Andrew Hunt & David Thomas','Technology',649,4.6,9,'Practical advice for becoming a better, more flexible developer.'],
+['Introduction to Algorithms','Cormen, Leiserson, Rivest & Stein','Technology',899,4.5,6,'The comprehensive reference on algorithms and data structures.'],
+['Eloquent JavaScript','Marijn Haverbeke','Technology',549,4.5,14,'A modern introduction to programming with JavaScript.'],
+['A Brief History of Time','Stephen Hawking','Education',399,4.6,21,'From the Big Bang to black holes, explained for everyone.'],
+['Sapiens','Yuval Noah Harari','Education',499,4.7,26,'A brief history of humankind from the Stone Age to today.'],
+['How to Solve It','George Polya','Education',329,4.4,10,'A classic method for approaching mathematical and everyday problems.'],
+['Wings of Fire','A.P.J. Abdul Kalam','Biography',249,4.8,33,'The autobiography of India\'s Missile Man and beloved President.'],
+['Steve Jobs','Walter Isaacson','Biography',549,4.6,11,'The authorised biography of Apple\'s co-founder.'],
+['The Story of My Experiments with Truth','M.K. Gandhi','Biography',199,4.7,24,'Gandhi\'s own account of his life and principles.']];
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){alert('Could not save data: browser storage is unavailable or full.')}};
+function getBooks(){let b=load(KEY.books,null);if(!Array.isArray(b)||!b.length){b=SEED.map((s,i)=>({id:i+1,title:s[0],author:s[1],category:s[2],price:s[3],rating:s[4],stock:s[5],description:s[6]}));save(KEY.books,b)}return b}

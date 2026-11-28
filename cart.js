@@ -1,0 +1,6 @@
+pages.cart=()=>{const draw=()=>{const l=cartItems();badges();
+if(!l.length){$('#main').innerHTML='<h1>Your Cart</h1><p class="empty">Your cart is empty. <a href="books.html">Start shopping</a></p>';return}
+const sub=subtotal(l),sh=shipping(sub);
+$('#main').innerHTML=`<h1>Your Cart (${l.reduce((s,i)=>s+i.qty,0)} items)</h1><div class="two"><div>${l.map(i=>`<div class="line">${img(i.b)}<div><h3>${esc(i.b.title)}</h3><p>${money(i.b.price)} each</p><p><button class="ghost" data-act="dec" data-id="${i.b.id}">−</button> <b>${i.qty}</b> <button class="ghost" data-act="inc" data-id="${i.b.id}">+</button></p></div><b>${money(i.b.price*i.qty)}</b><button class="ghost" data-act="rm" data-id="${i.b.id}">Remove</button></div>`).join('')}</div><aside class="box"><h3>Order Summary</h3><p>Subtotal: <b>${money(sub)}</b></p><p>Delivery: <b>${sh?money(sh):'FREE'}</b></p><p class="tot">Total: ${money(sub+sh)}</p><a class="btn" href="checkout.html">Proceed to Checkout</a></aside></div>`};
+const upd=(id,d)=>{let c=getCart();const i=c.find(x=>x.id==id),b=findBook(id);if(!i||!b)return;const n=i.qty+d;if(n>b.stock)return toast('Only '+b.stock+' in stock');if(n<1)c=c.filter(x=>x.id!=id);else i.qty=n;save(KEY.cart,c)};
+actions.inc=id=>upd(id,1);actions.dec=id=>upd(id,-1);actions.rm=id=>save(KEY.cart,getCart().filter(x=>x.id!==id));window.refresh=draw;draw()};
