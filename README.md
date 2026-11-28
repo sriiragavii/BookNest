@@ -1,24 +1,35 @@
-# BookNest - Online Bookstore (College Mini-Project)
-HTML5 + CSS3 + vanilla JavaScript. No server, database, Node.js or npm. Data (books, cart, wishlist, orders, admin edits) is saved in browser Local Storage. 31 sample books load on first open; covers are generated SVGs, so no broken images.
+# BookNest – Online Bookstore
 
-## Run in Firefox
-1. Extract the ZIP. 2. Double-click `index.html` (or right-click > Open With > Firefox).
-If the cart does not carry over between pages (some Firefox versions isolate `file://` storage per page), use VS Code's Live Server below.
-
-## Open in VS Code
-`File > Open Folder...` > select `BookNest`. Optional: install the "Live Server" extension, right-click `index.html` > "Open with Live Server".
+## Project Description
+BookNest is an online bookstore website that allows users to explore books and manage their book shopping activities through a simple web interface.
 
 ## Features
-Home, catalog with search/category filter/sorting, book details, cart (stock-limited), wishlist, checkout with validation (COD or demo payment), order history, demo admin (add/edit/delete books, price, stock, order status). Admin has no real security.
+- Browse available books
+- Search for books
+- View book details
+- Add books to cart
+- Add books to wishlist
+- Checkout
+- View orders
+- Admin page
 
-## Git and GitHub submission
-```
-cd BookNest
-git init
-git add .
-git commit -m "BookNest online bookstore"
-git branch -M main
-git remote add origin https://github.com/<your-username>/BookNest.git
-git push -u origin main
-```
-Create the empty repository on github.com first. To reset all data: clear site data for the page in Firefox.
+## Technologies Used
+- HTML
+- CSS
+- JavaScript
+- Git and GitHub
+- GitHub Pages
+
+## How to Run
+1. Open the live website link.
+2. Browse the available books.
+3. Use the search and shopping features.
+
+## Live Website
+https://sriiragavii.github.io/BookNest/
+
+## GitHub Repository
+https://github.com/sriiragavii/BookNest
+
+## Project Development
+The project was uploaded to GitHub. A feature branch was created for development, changes were committed, and the feature branch was merged into the main branch using a Pull Request.
